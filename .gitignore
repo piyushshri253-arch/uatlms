@@ -47,4 +47,6 @@ prisma/*.db-journal
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# local db backup snapshots (never push to git)
+/db-backup/
 /scratch/
