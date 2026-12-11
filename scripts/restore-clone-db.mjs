@@ -3,7 +3,26 @@ import path from 'path';
 import { execSync } from 'child_process';
 import { PrismaClient } from '@prisma/client';
 
+function loadEnvIfNeeded() {
+  const envPath = path.resolve(process.cwd(), '.env');
+  if (!fs.existsSync(envPath)) return;
+  const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eqIdx = trimmed.indexOf('=');
+    if (eqIdx === -1) continue;
+    const key = trimmed.slice(0, eqIdx).trim();
+    let val = trimmed.slice(eqIdx + 1).trim();
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+      val = val.slice(1, -1);
+    }
+    if (!process.env[key]) process.env[key] = val;
+  }
+}
+
 async function main() {
+  loadEnvIfNeeded();
   const backupDir = path.resolve(process.cwd(), 'db-backup');
   const manifestPath = path.join(backupDir, 'manifest.json');
 
@@ -58,8 +77,8 @@ async function main() {
     const colTypes = new Map(columns.map((c) => [c.column_name, c.data_type]));
     const quotedCols = colNames.map((c) => `"${c}"`).join(', ');
 
-    // Insert in small batches with parameterized placeholders
-    const batchSize = 25;
+    // Insert in small batches (1 row at a time for large media payloads to avoid PgBouncer/packet limits)
+    const batchSize = table === 'MediaAsset' ? 1 : 25;
     for (let i = 0; i < rows.length; i += batchSize) {
       const chunk = rows.slice(i, i + batchSize);
       const values = [];
