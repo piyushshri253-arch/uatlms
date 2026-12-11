@@ -1,7 +1,6 @@
 import React from 'react';
 import { headers } from 'next/headers';
-import { redirect } from 'next/navigation';
-import { getCurrentUser } from '@/lib/auth';
+import { requireSuperAdmin } from '@/lib/auth';
 import { SuperAdminSidebar } from '@/components/layout/SuperAdminSidebar';
 import { SuperAdminHeader } from '@/components/layout/SuperAdminHeader';
 
@@ -20,16 +19,8 @@ export default async function SuperAdminLayout({
     return <>{children}</>;
   }
 
-  // Strict Server-Side Super Admin verification:
-  const user = await getCurrentUser();
-  if (!user) {
-    redirect(`/super-admin/login?callbackUrl=${encodeURIComponent(currentPath)}`);
-  }
-
-  // Non-Super-Admin accounts (Finance Admin, Tech Support, Course Admin, etc.) are strictly prohibited from Super Admin!
-  if (user.role !== 'SUPER_ADMIN') {
-    redirect('/admin');
-  }
+  // UAT Passwordless Mode: automatically resolves Super Admin session
+  await requireSuperAdmin();
 
   return (
     <div className="flex min-h-screen bg-background text-on-background antialiased font-body-md">

@@ -184,12 +184,7 @@ export const UdemyFeaturedCourseCard: React.FC<UdemyFeaturedCourseCardProps> = (
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    if (!currentUser) {
-                      showToast('Please sign in or create an account to enroll for free', 'info');
-                      router.push(`/login?callbackUrl=${encodeURIComponent(`/courses/${course.slug || course.id}?autoEnroll=true`)}`);
-                    } else {
-                      router.push(`/courses/${course.slug || course.id}?autoEnroll=true`);
-                    }
+                    router.push(`/courses/${course.slug || course.id}?autoEnroll=true`);
                   }}
                   className="h-10 px-5 text-xs font-bold rounded-[2px] transition-colors flex items-center gap-1.5 cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs"
                 >

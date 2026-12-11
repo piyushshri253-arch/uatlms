@@ -53,10 +53,6 @@ export default function SuperAdminDashboardPage() {
   };
 
   useEffect(() => {
-    if (currentUser && currentUser.role !== 'SUPER_ADMIN') {
-      window.location.href = '/admin';
-      return;
-    }
     fetchOverviewAndAnalytics(range, false);
 
     // Continuous real-time LMS data polling every 10 seconds

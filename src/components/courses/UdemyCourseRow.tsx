@@ -200,12 +200,7 @@ export const UdemyCourseRow: React.FC<UdemyCourseRowProps> = ({ course }) => {
           <button
             type="button"
             onClick={() => {
-              if (!currentUser) {
-                showToast('Please sign in or create an account to enroll for free', 'info');
-                router.push(`/login?callbackUrl=${encodeURIComponent(`/courses/${course.slug || course.id}?autoEnroll=true`)}`);
-              } else {
-                router.push(`/courses/${course.slug || course.id}?autoEnroll=true`);
-              }
+              router.push(`/courses/${course.slug || course.id}?autoEnroll=true`);
             }}
             className="mt-2 px-3 py-1.5 text-xs font-bold rounded transition-colors cursor-pointer bg-emerald-600 text-white hover:bg-emerald-700"
           >

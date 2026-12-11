@@ -199,7 +199,7 @@ function AuditorPortalShellInner({
     try {
       await logout({ silent: true });
     } catch {}
-    router.replace('/reviewer/login');
+    router.replace('/');
   };
 
   const currentFilter = searchParams?.get('filter') || '';

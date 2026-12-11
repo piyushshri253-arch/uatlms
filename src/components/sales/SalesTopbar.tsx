@@ -245,7 +245,7 @@ export const SalesTopbar: React.FC<SalesTopbarProps> = ({
                   onClick={async () => {
                     setIsProfileMenuOpen(false);
                     if (logout) await logout();
-                    router.push('/login?portal=admin');
+                    router.push('/');
                   }}
                   className="w-full text-left px-3 py-2 rounded-xl text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 flex items-center gap-2 transition-colors cursor-pointer"
                 >

@@ -131,16 +131,6 @@ function CheckoutContent() {
     existingOrderId?: string,
     existingOrderNumber?: string
   ) => {
-    if (!currentUser) {
-      showToast({
-        title: 'Sign In Required',
-        description: 'Please sign in to your student account to complete checkout.',
-        type: 'error'
-      });
-      router.push('/login?callbackUrl=/checkout');
-      return;
-    }
-
     if (cartItems.length === 0) {
       showToast({
         title: 'Cart is Empty',

@@ -317,7 +317,7 @@ export function SeoPortalShell({
       }
       await fetch('/api/auth/logout?portal=SEO', { method: 'POST' });
     } catch {}
-    router.push('/seo/login');
+    router.push('/');
   };
 
   // 12 Sidebar Navigation Items matching User prompt & Uploaded Screenshot!

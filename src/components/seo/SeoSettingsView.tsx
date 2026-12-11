@@ -303,7 +303,7 @@ export function SeoSettingsView({
       }
       await fetch('/api/auth/logout?portal=SEO', { method: 'POST' });
     } catch {}
-    router.push('/seo/login');
+    router.push('/');
   };
 
   // =========================================================================

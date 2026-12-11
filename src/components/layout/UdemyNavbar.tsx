@@ -373,7 +373,7 @@ const UdemyNavbarInner: React.FC = () => {
           {/* Teach with Morena Teach Link */}
           {(!currentUser || (currentUser.role === 'STUDENT' && !currentUser.hasOnboardedInstructorAccount)) && (
             <Link
-              href="/instructor/login?mode=signup"
+              href="/instructor"
               className="hidden lg:inline-flex px-3 py-2 text-sm text-[#2d2f31] hover:text-[#5022c3] hover:bg-[#f7f9fa] rounded transition-colors font-medium whitespace-nowrap"
             >
               Teach with Morena Teach
@@ -470,20 +470,14 @@ const UdemyNavbarInner: React.FC = () => {
             )}
           </div>
 
-          {/* Auth State: If not logged in, show Log in / Sign up. If logged in (Student, Instructor, Admin), show role links & avatar */}
+          {/* Auth-free Portal Access: Direct My Learning / Role Link */}
           {!currentUser ? (
             <div className="flex items-center gap-1.5 sm:gap-2 ml-1">
               <Link
-                href="/login"
-                className="h-9 sm:h-10 px-2.5 sm:px-4 text-xs sm:text-sm font-bold text-[#2d2f31] border border-[#2d2f31] bg-white hover:bg-[#f7f9fa] rounded-none sm:rounded-[4px] transition-colors flex items-center justify-center whitespace-nowrap"
+                href="/student/learning"
+                className="h-9 sm:h-10 px-3 sm:px-4 text-xs sm:text-sm font-bold text-[#2d2f31] border border-[#2d2f31] bg-white hover:bg-[#f7f9fa] rounded-none sm:rounded-[4px] transition-colors flex items-center justify-center whitespace-nowrap"
               >
-                Log in
-              </Link>
-              <Link
-                href="/register"
-                className="h-9 sm:h-10 px-2.5 sm:px-4 text-xs sm:text-sm font-bold text-white bg-[#2d2f31] border border-[#2d2f31] hover:bg-[#1c1d1f] rounded-none sm:rounded-[4px] transition-colors flex items-center justify-center whitespace-nowrap"
-              >
-                Sign up
+                My learning
               </Link>
             </div>
           ) : (
@@ -525,14 +519,11 @@ const UdemyNavbarInner: React.FC = () => {
 
               {currentUser.role === 'STUDENT' && currentUser.hasOnboardedInstructorAccount && (
                 <Link
-                  href={
-                    currentUser.instructorLoginUrl ||
-                    `/instructor/login?email=${encodeURIComponent(currentUser.email)}`
-                  }
+                  href="/instructor"
                   className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-white bg-[#5022c3] hover:bg-[#3f1b99] rounded-full transition-colors shadow-xs"
                 >
                   <Icon name="cast_for_education" size={16} />
-                  <span>Instructor Login</span>
+                  <span>Instructor Studio</span>
                 </Link>
               )}
 
@@ -878,22 +869,15 @@ const UdemyNavbarInner: React.FC = () => {
       {/* 3. Mobile Navigation Drawer */}
       {isMobileMenuOpen && (
         <div className="lg:hidden border-t border-[#d1d7dc] bg-white px-4 pt-3 pb-6 space-y-4">
-          {/* Mobile Auth State */}
+          {/* Mobile Auth-Free Portal Links */}
           {(!currentUser || currentUser.role !== 'STUDENT') ? (
             <div className="flex flex-col gap-2 pb-3 border-b border-gray-100">
               <Link
-                href="/login"
+                href="/student/learning"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="w-full py-2.5 text-center text-sm font-bold text-[#2d2f31] border border-[#2d2f31] rounded-[4px] hover:bg-gray-50 transition-colors"
               >
-                Log in
-              </Link>
-              <Link
-                href="/register"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full py-2.5 text-center text-sm font-bold text-white bg-[#2d2f31] rounded-[4px] hover:bg-[#1c1d1f] transition-colors"
-              >
-                Sign up
+                My learning
               </Link>
             </div>
           ) : (
@@ -922,16 +906,13 @@ const UdemyNavbarInner: React.FC = () => {
                 </Link>
                 {currentUser.hasOnboardedInstructorAccount && (
                   <Link
-                    href={
-                      currentUser.instructorLoginUrl ||
-                      `/instructor/login?email=${encodeURIComponent(currentUser.email)}`
-                    }
+                    href="/instructor"
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="flex items-center justify-between py-2 px-3 my-1 rounded-lg bg-purple-50 text-sm font-bold text-[#5022c3]"
                   >
                     <span className="flex items-center gap-2">
                       <Icon name="cast_for_education" size={16} />
-                      <span>Instructor Login</span>
+                      <span>Instructor Studio</span>
                     </span>
                     <span className="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">
                       Onboarded
@@ -1062,7 +1043,7 @@ const UdemyNavbarInner: React.FC = () => {
           {(!currentUser || (currentUser.role === 'STUDENT' && !currentUser.hasOnboardedInstructorAccount)) && (
             <div className="border-t border-gray-100 pt-3">
               <Link
-                href="/instructor/login?mode=signup"
+                href="/instructor"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="block text-sm font-medium text-[#2d2f31] hover:text-[#5022c3] py-1"
               >

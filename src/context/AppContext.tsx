@@ -1,7 +1,9 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
 import { Course, CourseCategory, MarketingCampaign, PlatformSettings } from '@/types';
+import { detectPortalFromPath } from '@/lib/uat-portal';
 
 export interface UserSession {
   id: string;
@@ -117,6 +119,7 @@ const DEFAULT_SETTINGS: PlatformSettings = {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+  const pathname = usePathname();
   const [currentUser, setCurrentUser] = useState<UserSession | null>(null);
   const [isLoadingUser, setIsLoadingUser] = useState(true);
   const [activeRoleState, setActiveRoleState] = useState<'public' | 'student' | 'admin'>('public');
@@ -134,15 +137,26 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
 
-  // 1. Fetch current logged-in user from /api/auth/me
-  const refreshUser = async () => {
+  // 1. Fetch current portal user from /api/auth/me
+  const activePortal = detectPortalFromPath(pathname) || 'STUDENT';
+
+  const refreshUser = async (portalOverride?: string) => {
     try {
-      const res = await fetch('/api/auth/me');
+      const targetPortal =
+        portalOverride ||
+        (typeof window !== 'undefined'
+          ? detectPortalFromPath(window.location.pathname) || 'STUDENT'
+          : activePortal);
+      const res = await fetch(`/api/auth/me?portal=${encodeURIComponent(targetPortal)}`);
       if (res.ok) {
         const data = await res.json();
         if (data.user) {
           setCurrentUser(data.user);
-          setActiveRoleState(data.user.role === 'ADMIN' ? 'admin' : 'student');
+          setActiveRoleState(
+            data.user.role === 'ADMIN' || data.user.role === 'SUPER_ADMIN'
+              ? 'admin'
+              : 'student'
+          );
 
           // Ensure any guest cart items get migrated to the user's cart
           try {
@@ -218,7 +232,10 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   };
 
   useEffect(() => {
-    refreshUser();
+    refreshUser(activePortal);
+  }, [activePortal]);
+
+  useEffect(() => {
     refreshCourses();
     refreshWishlist();
   }, []);
@@ -360,26 +377,18 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       try {
         await fetch('/api/auth/logout', { method: 'POST' });
       } catch {}
-      setCurrentUser(null);
-      setActiveRoleState('public');
-      setWishlistCourseIds([]);
-      // Clear cart on logout so website opens fresh for guest / logged-out user
-      setCartItems([]);
-      try {
-        localStorage.removeItem('teach_cart_items_guest');
-        localStorage.removeItem('teach_cart_items');
-      } catch {}
+      await refreshUser(activePortal);
       const isSilent =
         Boolean(optionsOrEvent && typeof optionsOrEvent === 'object' && 'silent' in optionsOrEvent && optionsOrEvent.silent);
       if (!isSilent) {
         showToast({
-          title: 'Signed Out',
-          description: 'You have been safely signed out.',
+          title: 'Session Refreshed',
+          description: 'UAT passwordless access remains active.',
           type: 'info'
         });
       }
     },
-    [showToast]
+    [activePortal, showToast]
   );
 
   const toggleWishlist = async (courseId: string) => {

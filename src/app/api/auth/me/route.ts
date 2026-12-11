@@ -1,10 +1,11 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
-    const session = await getCurrentUser();
+    const portalParam = req.nextUrl.searchParams.get('portal');
+    const session = await getCurrentUser(portalParam);
     if (!session) {
       return NextResponse.json({ user: null });
     }
@@ -95,17 +96,19 @@ export async function GET() {
       }
     }
 
-    let permissions: string[] = [];
-    try {
-      permissions = JSON.parse(dbUser.permissions || '[]');
-    } catch {}
+    let permissions: string[] = session.permissions || [];
+    if (permissions.length === 0) {
+      try {
+        permissions = JSON.parse(dbUser.permissions || '[]');
+      } catch {}
+    }
 
     return NextResponse.json({
       user: {
         id: dbUser.id,
         name: dbUser.name,
         email: dbUser.email,
-        role: dbUser.role,
+        role: session.role || dbUser.role,
         organizationId: dbUser.organizationId || null,
         organizationName: dbUser.organization?.name || null,
         organizationSlug: dbUser.organization?.slug || null,

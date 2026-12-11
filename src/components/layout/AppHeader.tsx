@@ -252,8 +252,8 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ onMenuToggle }) => {
   const handleSignOut = async () => {
     setIsProfileOpen(false);
     await logout();
-    showToast({ title: 'Signed Out', description: 'See you next time!', type: 'info' });
-    router.push('/login');
+    showToast({ title: 'Session Refreshed', description: 'Passwordless UAT access active.', type: 'info' });
+    router.push('/');
   };
 
   return (

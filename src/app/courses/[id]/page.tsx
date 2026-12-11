@@ -153,16 +153,6 @@ function CourseDetailsContent() {
   };
 
   const handleCompleteOrder = async () => {
-    if (!currentUser) {
-      showToast({
-        title: 'Sign In Required',
-        description: 'Please sign in or create an account to enroll.',
-        type: 'info'
-      });
-      router.push('/login');
-      return;
-    }
-
     if (!course) return;
 
     setIsCheckingOut(true);
@@ -408,16 +398,7 @@ function CourseDetailsContent() {
                   if (isEnrolled) {
                     router.push(`/learn/${course.slug || course.id}`);
                   } else if (course.price === 0) {
-                    if (!currentUser) {
-                      showToast({
-                        title: 'Sign In Required',
-                        description: 'Please sign in or create an account to enroll for free.',
-                        type: 'info'
-                      });
-                      router.push(`/login?callbackUrl=${encodeURIComponent(`/courses/${course.slug || course.id}?autoEnroll=true`)}`);
-                    } else {
-                      handleFreeEnroll();
-                    }
+                    handleFreeEnroll();
                   } else {
                     showToast({
                       title: 'Enrollment Required',
@@ -837,16 +818,7 @@ function CourseDetailsContent() {
                   if (isEnrolled) {
                     router.push(`/learn/${course.slug || course.id}`);
                   } else if (course.price === 0) {
-                    if (!currentUser) {
-                      showToast({
-                        title: 'Sign In Required',
-                        description: 'Please sign in or create an account to enroll for free.',
-                        type: 'info'
-                      });
-                      router.push(`/login?callbackUrl=${encodeURIComponent(`/courses/${course.slug || course.id}?autoEnroll=true`)}`);
-                    } else {
-                      handleFreeEnroll();
-                    }
+                    handleFreeEnroll();
                   } else {
                     showToast({
                       title: 'Enrollment Required',

@@ -167,7 +167,7 @@ function InstructorPortalShellInner({
     try {
       await logout({ silent: true });
     } catch {}
-    router.replace('/instructor/login');
+    router.replace('/');
   };
 
   const currentTab = searchParams?.get('tab') || '';

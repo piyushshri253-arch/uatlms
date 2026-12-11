@@ -79,13 +79,6 @@ function StudentCartContent() {
 
   const handleInitiateCheckout = () => {
     if (cartItems.length === 0) return;
-
-    // If guest, route to student login with return callback
-    if (!currentUser) {
-      router.push('/login?callbackUrl=/checkout');
-      return;
-    }
-
     router.push('/checkout');
   };
 

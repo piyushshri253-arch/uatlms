@@ -86,15 +86,6 @@ export const UdemyCourseCard: React.FC<UdemyCourseCardProps> = ({
     e.preventDefault();
     e.stopPropagation();
     if (course.price === 0) {
-      if (!currentUser) {
-        showToast({
-          title: 'Sign In Required',
-          description: 'Please sign in or create an account to enroll for free.',
-          type: 'info'
-        });
-        router.push(`/login?callbackUrl=${encodeURIComponent(`/courses/${course.slug || course.id}?autoEnroll=true`)}`);
-        return;
-      }
       router.push(`/courses/${course.slug || course.id}?autoEnroll=true`);
       return;
     }
