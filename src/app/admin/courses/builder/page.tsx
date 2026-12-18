@@ -347,6 +347,13 @@ function CourseBuilderContent() {
     if (currSections.length !== origSections.length) {
       hasMajor = true;
       reasons.push(`Module count changed (${origSections.length} → ${currSections.length})`);
+    } else {
+      const origOrderSig = origSections.map((s: any) => `${s.id || s.clientKey}:${(s.lessons || []).map((l: any) => l.id).join(',')}`).join('|');
+      const currOrderSig = currSections.map((s: any) => `${s.id || s.clientKey}:${(s.lessons || []).map((l: any) => l.id).join(',')}`).join('|');
+      if (origOrderSig !== currOrderSig) {
+        hasMinor = true;
+        reasons.push('Curriculum module/lesson order updated');
+      }
     }
 
     // Check module titles & descriptions for minor typo/spelling updates

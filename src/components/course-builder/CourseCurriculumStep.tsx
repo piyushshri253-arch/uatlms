@@ -1042,7 +1042,6 @@ export const CourseCurriculumStep: React.FC<CourseCurriculumStepProps> = ({
 
   // Reordering helpers
   const moveSection = (index: number, direction: 'up' | 'down') => {
-    if (isMinorEditMode) return;
     const newIdx = direction === 'up' ? index - 1 : index + 1;
     if (newIdx < 0 || newIdx >= sections.length) return;
     const copy = [...sections];
@@ -1052,7 +1051,6 @@ export const CourseCurriculumStep: React.FC<CourseCurriculumStepProps> = ({
   };
 
   const moveLesson = (sectionId: string, index: number, direction: 'up' | 'down') => {
-    if (isMinorEditMode) return;
     const sec = sections.find((s) => s.id === sectionId || s.clientKey === sectionId || s.tempId === sectionId);
     if (!sec) return;
     const newIdx = direction === 'up' ? index - 1 : index + 1;
@@ -1164,7 +1162,7 @@ export const CourseCurriculumStep: React.FC<CourseCurriculumStepProps> = ({
                       <div className="flex items-center gap-0.5">
                         <button
                           type="button"
-                          disabled={sIdx === 0 || isLockedLiveSection || isMinorEditMode}
+                          disabled={sIdx === 0 || isLockedLiveSection}
                           onClick={() => moveSection(sIdx, 'up')}
                           className="p-1 text-slate-400 hover:text-slate-800 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
                           title="Move Module Up"
@@ -1173,7 +1171,7 @@ export const CourseCurriculumStep: React.FC<CourseCurriculumStepProps> = ({
                         </button>
                         <button
                           type="button"
-                          disabled={sIdx === sections.length - 1 || isLockedLiveSection || isMinorEditMode}
+                          disabled={sIdx === sections.length - 1 || isLockedLiveSection}
                           onClick={() => moveSection(sIdx, 'down')}
                           className="p-1 text-slate-400 hover:text-slate-800 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
                           title="Move Module Down"
@@ -1271,7 +1269,7 @@ export const CourseCurriculumStep: React.FC<CourseCurriculumStepProps> = ({
                                   <div className="flex items-center gap-0.5">
                                     <button
                                       type="button"
-                                      disabled={lIdx === 0 || isLockedLiveQuiz || isMinorEditMode}
+                                      disabled={lIdx === 0 || isLockedLiveQuiz}
                                       onClick={() => moveLesson(secKey, lIdx, 'up')}
                                       className="p-1 text-slate-400 hover:text-slate-800 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
                                       title="Move Quiz Up"
@@ -1280,7 +1278,7 @@ export const CourseCurriculumStep: React.FC<CourseCurriculumStepProps> = ({
                                     </button>
                                     <button
                                       type="button"
-                                      disabled={lIdx === section.lessons.length - 1 || isLockedLiveQuiz || isMinorEditMode}
+                                      disabled={lIdx === section.lessons.length - 1 || isLockedLiveQuiz}
                                       onClick={() => moveLesson(secKey, lIdx, 'down')}
                                       className="p-1 text-slate-400 hover:text-slate-800 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
                                       title="Move Quiz Down"
@@ -1874,7 +1872,7 @@ export const CourseCurriculumStep: React.FC<CourseCurriculumStepProps> = ({
                                   <div className="flex items-center gap-0.5">
                                     <button
                                       type="button"
-                                      disabled={lIdx === 0 || isLockedLiveLecture || isMinorEditMode}
+                                      disabled={lIdx === 0 || isLockedLiveLecture}
                                       onClick={() => moveLesson(secKey, lIdx, 'up')}
                                       className="p-1 text-slate-400 hover:text-slate-800 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
                                       title="Move Lecture Up"
@@ -1883,7 +1881,7 @@ export const CourseCurriculumStep: React.FC<CourseCurriculumStepProps> = ({
                                     </button>
                                     <button
                                       type="button"
-                                      disabled={lIdx === section.lessons.length - 1 || isLockedLiveLecture || isMinorEditMode}
+                                      disabled={lIdx === section.lessons.length - 1 || isLockedLiveLecture}
                                       onClick={() => moveLesson(secKey, lIdx, 'down')}
                                       className="p-1 text-slate-400 hover:text-slate-800 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
                                       title="Move Lecture Down"
@@ -2034,7 +2032,7 @@ export const CourseCurriculumStep: React.FC<CourseCurriculumStepProps> = ({
                                 <div className="flex items-center gap-0.5">
                                   <button
                                     type="button"
-                                    disabled={lIdx === 0 || isLockedLiveArticle || isMinorEditMode}
+                                    disabled={lIdx === 0 || isLockedLiveArticle}
                                     onClick={() => moveLesson(secKey, lIdx, 'up')}
                                     className="p-1 text-slate-400 hover:text-slate-800 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
                                     title="Move Article Up"
@@ -2043,7 +2041,7 @@ export const CourseCurriculumStep: React.FC<CourseCurriculumStepProps> = ({
                                   </button>
                                   <button
                                     type="button"
-                                    disabled={lIdx === section.lessons.length - 1 || isLockedLiveArticle || isMinorEditMode}
+                                    disabled={lIdx === section.lessons.length - 1 || isLockedLiveArticle}
                                     onClick={() => moveLesson(secKey, lIdx, 'down')}
                                     className="p-1 text-slate-400 hover:text-slate-800 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
                                     title="Move Article Down"
