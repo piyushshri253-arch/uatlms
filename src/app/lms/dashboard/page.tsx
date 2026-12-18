@@ -251,15 +251,6 @@ export default function LmsDashboardPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setIsTutorModalOpen(true)}
-              className="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-bold text-emerald-300 flex items-center gap-1.5 transition-all cursor-pointer shadow-md"
-            >
-              <span>✨</span>
-              <span>Ask AI Tutor</span>
-            </button>
-
             <Link
               href={LMS_ROUTES.COURSES}
               className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-md shadow-emerald-600/30"

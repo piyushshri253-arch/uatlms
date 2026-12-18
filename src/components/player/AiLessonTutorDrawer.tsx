@@ -64,14 +64,7 @@ export const AiLessonTutorDrawer: React.FC<AiLessonTutorDrawerProps> = ({
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-primary/20 hover:bg-primary/30 text-primary font-bold text-xs border border-primary/30 shadow-sm transition-all"
-      >
-        <Icon name="bot" size={15} />
-        <span>Ask AI Tutor</span>
-      </button>
+      {/* Ask AI Tutor button disabled */}
 
       {isOpen && (
         <div className="fixed inset-y-0 right-0 z-50 w-full sm:w-96 bg-[#0c1022]/95 backdrop-blur-xl border-l border-white/10 shadow-2xl flex flex-col animate-in slide-in-from-right duration-300">
